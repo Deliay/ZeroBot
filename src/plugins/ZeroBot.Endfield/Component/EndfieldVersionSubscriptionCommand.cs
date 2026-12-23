@@ -11,7 +11,7 @@ public class EndfieldVersionSubscriptionCommand(
     HttpClient httpClient,
     IBotContext bot)
 {
-    private const string VersionEndpoint = "https://endfield-assets.fffdan.com/version";
+    private const string VersionEndpoint = "https://ef-direct.edge.fffdan.com/version";
 
     public async ValueTask GetCurrentVersionAsync(Event<IncomingMessage> message,
         CancellationToken cancellationToken = default)

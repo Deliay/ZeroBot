@@ -13,7 +13,7 @@ public class EndfieldVersionPollingTask(
     ILogger<EndfieldVersionPollingTask> logger,
     IBotContext bot) : IExecutable
 {
-    private const string VersionEndpoint = "https://endfield-assets.fffdan.com/version";
+    private const string VersionEndpoint = "https://ef-direct.edge.fffdan.com/version";
     private static readonly TimeSpan PollInterval = TimeSpan.FromHours(1);
 
     public async ValueTask RunAsync(CancellationToken cancellationToken = default)

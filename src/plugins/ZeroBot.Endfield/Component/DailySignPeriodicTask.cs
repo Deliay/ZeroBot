@@ -133,9 +133,17 @@ public class DailySignPeriodicTask(
             if (!result.success)
             {
                 var status = result.success ? "完成" : "出错";
-                await bot.WritePrivateMessageAsync(account.selfId, account.userId, cancellationToken, [
-                    $"帐号 {account.credentialId} 签到{status}:\n\n{result.message}".ToMilkyTextSegment()
-                ]);
+                try
+                {
+                    await bot.WritePrivateMessageAsync(account.selfId, account.userId, cancellationToken, [
+                        $"帐号 {account.credentialId} 签到{status}:\n\n{result.message}".ToMilkyTextSegment()
+                    ]);
+                }
+                catch (Exception ex)
+                {
+                    logger.LogError(ex, "发送签到失败通知失败，Bot {botId} 用户 {userId} 帐号 {account}",
+                        account.selfId, account.userId, account.credentialId);
+                }
             }
             await Task.Delay(TimeSpan.FromSeconds(3), cancellationToken);
         }
@@ -157,12 +165,17 @@ public class DailySignPeriodicTask(
             try
             {
                 await RunCoreAsync(cancellationToken);
-                await WaitUntilNextDayAsync(cancellationToken);
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                break;
             }
             catch (Exception ex)
             {
                 logger.LogError(ex, "Error in DailySignPeriodicTask");
             }
+
+            await WaitUntilNextDayAsync(cancellationToken);
         }
     }
 }
